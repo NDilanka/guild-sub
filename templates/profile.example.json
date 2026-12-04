@@ -1,0 +1,44 @@
+{
+  "member": "your-member-id",
+  "github": {
+    "login": "your-github-login",
+    "author_aliases": ["Your Display Name"],
+    "exclude_repo_prefixes": [],
+    "include_forks": false,
+    "include_forks_with_owner_droid_commits": true,
+    "max_commits_per_repo": 1200
+  },
+  "x": {
+    "handle": "your_x_handle",
+    "user_id": "",
+    "droid_terms": ["droid", "@factoryai", "@droid", "factory-droid"],
+    "weak_terms": ["factory"],
+    "sponsored_markers": []
+  },
+  "guild_tag": "@FactoryAI",
+  "url_aliases": {
+    "url:your-site.example/your-project": "gh:your-github-login/your-project"
+  },
+  "repo_overrides": {
+    "gh:your-github-login/example-upstream-port": {"tier": 2, "reason": "upstream_derived"},
+    "gh:your-github-login/example-draft-idea": {"tier": 2, "reason": "research", "hold": true}
+  },
+  "credit_overrides": {
+    "gh:your-github-login/example-upstream-port": {
+      "title_phrase": "Droid port of <upstream author>'s <project>",
+      "sentence": "example-upstream-port is a Droid port of <upstream author>'s <project>."
+    }
+  },
+  "money_rules": [
+    {"keys": ["gh:your-github-login/example-payments"], "line": "PayPal sandbox, no real money moves"}
+  ],
+  "sponsor_rules": [
+    {
+      "key_prefixes": ["gh:your-github-login/sponsor-"],
+      "sponsor": "<Sponsor name>",
+      "disclosure": "Sponsored by <Sponsor name> @<sponsor_handle> #<Hashtag>",
+      "ambassador_line": "(I'm a <Sponsor name> ambassador)"
+    }
+  ],
+  "voice": {"max_emoji": 0}
+}

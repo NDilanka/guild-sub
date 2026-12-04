@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+guild-sub-state/
+profile.json
+denylist.txt
+ledger.jsonl
+drafts/
+runs/
+approved-*.json

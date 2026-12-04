@@ -1,0 +1,9 @@
+# Your private exclusion patterns. Copy this file to <state>/denylist.txt and edit it there.
+# One regular expression per line. Matching is case-insensitive.
+# Matches are counted, never printed. A matching repo, PR, release, or post is dropped. A matching
+# commit still counts toward commit totals, but its text is never listed.
+#
+# Examples, commented out so they are not active:
+# ^internal-
+# project-codename
+# client-name.*private

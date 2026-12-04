@@ -1,0 +1,15 @@
+# guild-sub default denylist. Patterns only, one per line, case-insensitive.
+#
+# This file ships empty on purpose. Put private exclusion patterns in the
+# member state folder in denylist.txt. That file is read on top of this one.
+#
+# Format:
+#   - One regular expression per line. Blank lines and lines starting with # are skipped.
+#   - Text after a space and # at the end of a line is a comment.
+#   - Matching is case-insensitive and multiline.
+#   - Matches are counted, never printed. A denylisted repo, pull request, post, or release is
+#     dropped before anything is listed. A denylisted commit still counts toward commit totals,
+#     but its text is never listed.
+#
+# Example, commented out so it is not active:
+# ^example-private-  # repos or folders whose names start with example-private-

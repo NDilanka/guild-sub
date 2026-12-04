@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Guild drafts __MONTH__ | Review cockpit</title>
+<script>
+try { if (localStorage.getItem('guildsub:theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); } } catch (e) { /* storage blocked: keep dark */ }
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0D0D0D;--card:#151515;--border:#262626;--border-strong:#333333;--text:#F5F5F5;--muted:#A3A3A3;--accent:#EF6F2E;--on-accent:#0D0D0D;--field:#0D0D0D;--chip:#1F1F1F;--neutral-fill:#2A2A2A;--ok:#86EFAC;--ok-fill:#10B981;--ok-on:#0D0D0D;--ok-bg:rgba(134,239,172,.12);--ok-border:rgba(134,239,172,.35);--err:#F87171;--err-fill:#9B3442;--err-on:#FFE4E6;--err-bg:rgba(248,113,113,.12);--err-border:rgba(248,113,113,.4);--warn:#FBBF24;--warn-bg:rgba(251,191,36,.12);--warn-border:rgba(251,191,36,.35);--slate:#CBD5E1;--slate-bg:rgba(148,163,184,.14);--slate-border:rgba(148,163,184,.35);--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace}
+html[data-theme="light"]{color-scheme:light;--bg:#F7F7F5;--card:#FFFFFF;--border:#E4E4E0;--border-strong:#CFCFC9;--text:#111111;--muted:#5C5C58;--accent:#D95B1A;--on-accent:#111111;--field:#FFFFFF;--chip:#F0F0EC;--neutral-fill:#E6E6E1;--ok:#166534;--ok-fill:#059669;--ok-on:#FFFFFF;--ok-bg:#E7F6EC;--ok-border:#A9DDB9;--err:#B91C1C;--err-fill:#B4434F;--err-on:#FFFFFF;--err-bg:#FDECEC;--err-border:#F2B8B8;--warn:#92400E;--warn-bg:#FEF3DC;--warn-border:#E8C77A;--slate:#334155;--slate-bg:#EEF2F6;--slate-border:#CBD5E1}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html[data-theme="dark"] .brand-light,html[data-theme="light"] .brand-dark{display:none}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans)}
+h1,h3,p{margin:0}
+h1{font-size:18px;font-weight:650;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+input,select,textarea{background:var(--field);border:1px solid var(--border-strong);border-radius:6px;padding:0 10px;width:100%;min-width:0}
+input,select{height:36px}
+input[type="checkbox"]{width:14px;height:14px;padding:0;margin:0;accent-color:var(--muted)}
+textarea{display:block;padding:8px 10px;min-height:72px;line-height:1.5;resize:vertical}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--border-strong);border-radius:6px;background:var(--card);font-size:13px;font-weight:500;line-height:1;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--chip)}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:transparent}
+.btn.cta{height:36px;padding:0 14px;background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.cta:hover:not(:disabled){background:var(--accent);filter:brightness(1.06)}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--border)}
+.top-inner{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:16px;flex:1;min-width:0}
+.lockup svg{display:block;width:146px;height:22px}
+.divider{width:1px;height:28px;background:var(--border-strong);flex-shrink:0}
+.top-title{min-width:0}
+.top-title p{margin-top:2px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main.wrap{padding-top:18px;padding-bottom:120px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;min-width:0}
+.stat.is-ok{background:var(--ok-bg)}
+.stat.is-ok .stat-value{color:var(--ok)}
+.stat.is-err{background:var(--err-bg)}
+.stat.is-err .stat-value{color:var(--err)}
+.stat-label{display:block;color:var(--muted);font-size:11px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase}
+.stat-value{display:block;margin-top:4px;font-size:22px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.tabs{display:inline-flex;height:34px;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;background:var(--card)}
+.tab{height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap;color:var(--muted)}
+.tab:hover{color:var(--text)}
+.tab+.tab{border-left:1px solid var(--border-strong)}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.tab-count{font-variant-numeric:tabular-nums;opacity:.8}
+#search{height:34px;width:300px;flex:0 1 300px}
+.bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.notice{margin-left:auto;color:var(--muted);font-size:13px;text-align:right}
+.bundle-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border-strong);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card.is-dropped{opacity:.68}
+.card-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;min-width:0}
+.pick{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.id{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--border-strong);border-radius:6px;background:var(--field);font:600 12px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.card-title{font-size:15px;font-weight:600;line-height:1.3;min-width:0;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head-pills{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.spacer{flex:1 1 auto}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--border-strong);border-radius:999px;background:var(--chip);color:var(--muted);font-size:11px;font-weight:500;line-height:1;white-space:nowrap}
+.pill.t1{color:var(--slate);background:var(--slate-bg);border-color:var(--slate-border)}
+.pill.t2,.pill.warning{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-border)}
+.pill.error{color:var(--err);background:var(--err-bg);border-color:var(--err-border)}
+.pill.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-border)}
+.seg{display:inline-flex;flex-shrink:0;height:32px;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;background:var(--field)}
+.seg button{padding:0 12px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.seg button:hover:not(.on){color:var(--text);background:var(--chip)}
+.seg button+button{border-left:1px solid var(--border-strong)}
+.seg button.on{font-weight:600;color:var(--text);background:var(--neutral-fill)}
+.seg button.on[data-val="approve"]{background:var(--ok-fill);color:var(--ok-on)}
+.seg button.on[data-val="drop"]{background:var(--err-fill);color:var(--err-on)}
+.field{margin-bottom:12px}
+.field-head,.links-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.count.over{color:var(--err);font-weight:600}
+.links{margin-top:4px}
+.link-row{display:grid;grid-template-columns:96px minmax(150px,200px) 52px minmax(0,1fr) 84px;gap:8px;align-items:center;margin-bottom:6px}
+.link-row input,.link-row select,.link-row .btn{height:36px}
+.select-wrap{position:relative;display:block;min-width:0}
+.select-wrap select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer}
+.select-wrap::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.role{font-size:12px;color:var(--muted);white-space:nowrap}
+.role.main{color:var(--accent);font-weight:600}
+.pts{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bundle{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:13px}
+.label{color:var(--muted)}
+.lint{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.callout{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 12px;border-radius:6px;margin:0 0 10px}
+.held-title{font-weight:600}
+.held-links{margin:4px 0 8px 18px;padding:0;color:var(--muted);font-size:13px;word-break:break-all}
+details.evidence{margin-top:10px;font-size:13px;color:var(--muted)}
+details summary{cursor:pointer}
+details ul{margin:6px 0 0 18px;padding:0;word-break:break-all}
+blockquote{margin:6px 0;padding:6px 10px;border-left:2px solid var(--border-strong);white-space:pre-wrap;color:var(--text);font-size:13px}
+.reasons{margin:4px 0 0 18px;padding:0;font-size:13px}
+.empty{color:var(--muted)}
+.go{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--border)}
+.go-inner{display:flex;align-items:center;gap:20px;min-height:68px;padding-top:10px;padding-bottom:10px}
+.go-mode{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.go-mode-label{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.seg-mode button.on{background:var(--text);color:var(--bg);font-weight:600}
+.go-status{flex:1 1 260px;min-width:0}
+.go-line{font-size:14px;font-weight:600;line-height:1.3;color:var(--text);font-variant-numeric:tabular-nums}
+.go-hint{margin-top:2px;min-height:32px;color:var(--muted);font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.go-hint.bad{color:var(--err)}
+.go-actions{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.link-row{grid-template-columns:1fr 1fr}.link-row .url{grid-column:1/-1}.toolbar{flex-direction:column;align-items:stretch}#search{width:100%;flex-basis:auto}.notice{margin-left:0;text-align:left}}
+@media (max-width:960px){.go-inner{flex-wrap:wrap;row-gap:8px}.go-status{order:-1;flex-basis:100%}.go-actions{margin-left:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="lockup brand-dark" role="img" aria-label="Factory">__LOCKUP_WHITE__</span>
+      <span class="lockup brand-light" role="img" aria-label="Factory">__LOCKUP_BLACK__</span>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="top-title">
+        <h1>Guild drafts <span>__MONTH__</span></h1>
+        <p id="subtitle"></p>
+      </div>
+    </div>
+    <button type="button" id="themeBtn" class="btn ghost">Light mode</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stats" id="stats" aria-label="Summary"></section>
+  <div class="toolbar">
+    <nav class="tabs" id="tabs" aria-label="Views"></nav>
+    <input id="search" type="search" placeholder="Search id, name, title, or link" aria-label="Search drafts">
+  </div>
+  <div class="bulk">
+    <button type="button" id="bulkTier1" class="btn ghost" title="Approve undecided Tier 1 drafts that have no lint errors">Approve Tier 1</button>
+    <button type="button" id="bulkClean" class="btn ghost" title="Approve undecided drafts that have no lint issues at all">Approve Clean</button>
+    <button type="button" id="bulkDrop" class="btn ghost">Drop All</button>
+    <button type="button" id="bulkReset" class="btn ghost">Reset Edits</button>
+    <span class="notice" id="notice" role="status"></span>
+  </div>
+  <div class="bundle-bar" id="bundleBar" hidden>
+    <span>Bundle two to five X posts into one entry. The first one picked is the lead.</span>
+    <button type="button" id="bundleBtn" class="btn">Bundle selected</button>
+    <button type="button" id="clearSel" class="btn ghost">Clear selection</button>
+  </div>
+  <section id="list" class="list" aria-live="polite"></section>
+</main>
+<footer class="go">
+  <div class="wrap go-inner">
+    <div class="go-mode">
+      <span class="go-mode-label" id="modeLabel">Mode</span>
+      <div class="seg seg-mode" role="group" aria-labelledby="modeLabel">
+        <button type="button" data-mode="dry_run" aria-pressed="true">Dry-run</button>
+        <button type="button" data-mode="submit_now" aria-pressed="false">Submit now</button>
+      </div>
+    </div>
+    <div class="go-status">
+      <p class="go-line" id="goSummary"></p>
+      <p class="go-hint" id="goHint" role="status"></p>
+    </div>
+    <div class="go-actions">
+      <button type="button" id="btnDownload" class="btn ghost">Download JSON</button>
+      <button type="button" id="btnPrimary" class="btn cta">Dry-Run (Save &amp; Copy Go)</button>
+    </div>
+  </div>
+</footer>
+<script id="guild-data" type="application/json">__DATA_JSON__</script>
+<script>
+(function () {
+  'use strict';
+
+  const DATA = JSON.parse(document.getElementById('guild-data').textContent);
+  const RULES = DATA.lint_rules;
+  const PORTAL = DATA.portal_types;
+  const MAX_LINKS = RULES.max_links;
+  const SERVER = window.__GUILD_SUB_SERVER__ || null;
+  const STORE_KEY = 'guildsub:v4:' + DATA.month + ':' + DATA.generated_at;
+  const THEME_KEY = 'guildsub:theme';
+  const LOCAL_HOSTS = ['127.0.0.1', 'localhost'];
+  const TYPE_LABELS = {
+    project_public: 'Public project', project_private: 'Private project', video: 'Video',
+    blog: 'Blog post', text_post: 'Text post'
+  };
+  const FLAG_LABELS = {
+    NEEDS_TITLE: 'Needs a title', TITLE_TRUNCATED: 'Title shortened', SANDBOX_LINE: 'Sandbox line',
+    DISCLOSURE: 'Disclosure line', UPSTREAM_CREDIT: 'Upstream credit', ALREADY_SUBMITTED: 'Already on portal',
+    POSSIBLE_PRIOR_SUBMISSION: 'Possible prior entry'
+  };
+  const TABS = [['all', 'All drafts'], ['projects', 'Projects'], ['posts', 'X posts'], ['held', 'Held'], ['skipped', 'Skipped']];
+  const RE = {
+    dash: new RegExp(RULES.dash_pattern, 'u'),
+    hype: new RegExp(RULES.hype_pattern, 'iu'),
+    notJust: new RegExp(RULES.not_just_pattern, 'i'),
+    emoji: new RegExp(RULES.emoji_pattern, 'u'),
+    money: new RegExp(RULES.money_terms_pattern, 'i'),
+    scrub: RULES.scrub_patterns.map(p => [p.label, new RegExp(p.source)])
+  };
+
+  const $ = sel => document.querySelector(sel);
+  const el = {
+    stats: $('#stats'), tabs: $('#tabs'), search: $('#search'), list: $('#list'), notice: $('#notice'),
+    bundleBar: $('#bundleBar'), bundleBtn: $('#bundleBtn'), clearSel: $('#clearSel'),
+    goSummary: $('#goSummary'), goHint: $('#goHint'),
+    btnDownload: $('#btnDownload'), btnPrimary: $('#btnPrimary'),
+    themeBtn: $('#themeBtn'), subtitle: $('#subtitle')
+  };
+
+  let items = [];
+  let index = new Map();
+  const selected = new Set();
+  const openSet = new Set();
+  const view = { tab: 'all', q: '' };
+  let mode = 'dry_run';
+  let handedOff = false;
+  let handoffMsg = '';
+  let sending = false;
+  let serverUp = false;
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function byId(id) { return index.get(id) || null; }
+  function notice(text) { el.notice.textContent = text; }
+
+  // ---- data model ----------------------------------------------------------
+  function makeItem(src, status) {
+    return {
+      id: src.id, kind: src.kind, name: src.name || src.id, tier: src.tier, tier_reasons: src.tier_reasons || [],
+      action: src.action, flags: src.flags || [], status: status, moved: false,
+      decision: status === 'draft' ? 'pending' : 'held',
+      title: src.title || '', description: src.description || '', auto_title: src.title || '',
+      links: (src.links || []).map(l => ({ url: l.url || '', activity: l.activity })),
+      bundled: [], bundle_into: null,
+      evidence_lines: src.evidence_lines || [], member_texts: src.member_texts || [],
+      matched_portal_ids: src.matched_portal_ids || [], money_line: src.money_line || null,
+      sponsor: src.sponsor || null, credit: src.credit || null, allowed_numbers: src.allowed_numbers || [],
+      hold_reason: src.hold_reason || ''
+    };
+  }
+  function freshItems() {
+    return DATA.entries.map(e => makeItem(e, 'draft')).concat(DATA.held.map(h => makeItem(h, 'held')));
+  }
+  function reindex() { index = new Map(items.map(it => [it.id, it])); }
+  function isDraft(it) { return it.status === 'draft' && !it.bundle_into; }
+  function draftsVisible() { return items.filter(isDraft); }
+  function approvedItems() { return draftsVisible().filter(it => it.decision === 'approve'); }
+  function linkPoints(activity, position) { return position === 0 ? (PORTAL[activity] || 0) : 1; }
+  // Links of an entry, including links of X posts bundled into it. Each ref says which item owns the link.
+  function effRefs(it) {
+    const refs = it.links.map((link, i) => ({ owner: it, index: i, link: link }));
+    it.bundled.forEach(id => {
+      const b = byId(id);
+      if (b) b.links.forEach((link, i) => refs.push({ owner: b, index: i, link: link }));
+    });
+    return refs;
+  }
+  function pointsOf(it) { return effRefs(it).reduce((n, r, i) => n + linkPoints(r.link.activity, i), 0); }
+  function pointsText(it) {
+    const refs = effRefs(it);
+    if (!refs.length) return 'No links yet';
+    const extra = refs.length - 1;
+    return 'Points ' + pointsOf(it) + (extra ? ' (main ' + linkPoints(refs[0].link.activity, 0) + ' + ' + extra + ' extra at 1 pt)' : ' (main only)');
+  }
+
+  // ---- live lint, mirrors scripts/draft_batch.py ---------------------------------
+  function count(re, text) {
+    const hits = String(text).match(new RegExp(re.source, re.flags + 'g'));
+    return hits ? hits.length : 0;
+  }
+  function midColons(text) {
+    const hits = [];
+    const re = /[A-Za-z)]:\s/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const start = Math.max(text.lastIndexOf('.', m.index - 1), text.lastIndexOf('!', m.index - 1),
+        text.lastIndexOf('?', m.index - 1), text.lastIndexOf('\n', m.index - 1)) + 1;
+      if (text.slice(start, m.index).split(/\s+/).filter(Boolean).length >= 3) hits.push(m.index);
+    }
+    return hits;
+  }
+  function numbersIn(text) {
+    const found = new Set();
+    (String(text).replace(/https?:\/\/\S+/g, '').match(/\d[\d,]*\d|\d/g) || [])
+      .forEach(s => found.add(parseInt(s.replace(/,/g, ''), 10)));
+    return found;
+  }
+  function textLint(out, field, text, severity, ownWords) {
+    const add = (rule, sev, detail) => out.push({ rule: rule, severity: sev, field: field, detail: detail });
+    if (count(RE.dash, text)) add('dash', severity, count(RE.dash, text) + ' dash(es)');
+    if (!ownWords && midColons(text).length) add('mid_sentence_colon', severity, 'colon in the middle of a sentence');
+    if (count(RE.hype, text)) add('hype_word', severity, 'hype term');
+    if (RE.notJust.test(text)) add('not_just_but', 'warning', 'not just ... but construction');
+    if (!ownWords && count(RE.emoji, text) > RULES.max_emoji) add('emoji', severity, count(RE.emoji, text) + ' emoji, limit ' + RULES.max_emoji);
+    RE.scrub.forEach(pair => { if (pair[1].test(text)) add('scrub_' + pair[0], 'error', 'private-looking string found'); });
+  }
+  function lintOf(it) {
+    const out = [];
+    const add = (rule, severity, field, detail) => out.push({ rule: rule, severity: severity, field: field, detail: detail });
+    const title = it.title || '';
+    const desc = it.description || '';
+    const refs = effRefs(it);
+    if (!title.trim()) add('title_missing', 'error', 'title', 'empty title');
+    if (title.length > RULES.title_limit) add('title_length', 'error', 'title', title.length + ' > ' + RULES.title_limit);
+    if (desc.length > RULES.description_limit) add('description_length', 'error', 'description', desc.length + ' > ' + RULES.description_limit);
+    if (refs.length < 1 || refs.length > MAX_LINKS) add('link_count', 'error', 'links', refs.length + ' links, need 1 to ' + MAX_LINKS);
+    refs.forEach(r => {
+      if (r.link.url.indexOf('https://') !== 0) add('link_not_https', 'error', 'links', 'link must start with https://');
+      if (r.link.url.length > RULES.link_limit) add('link_length', 'error', 'links', 'link longer than ' + RULES.link_limit);
+    });
+    textLint(out, 'title', title, it.kind === 'repo' ? 'error' : 'warning', false);
+    if (desc) textLint(out, 'description', desc, 'error', false);
+    it.member_texts.forEach(t => textLint(out, 'post_text', t, 'warning', true));
+    if (it.money_line) {
+      const line = it.money_line;
+      if (!desc.includes(line) && !it.member_texts.some(t => t.includes(line))) add('money_line_missing', 'error', 'description', 'payment rule needs: ' + line);
+      it.member_texts.forEach(t => {
+        if (RE.money.test(t) && !t.includes(line)) add('money_line_missing_on_post', 'error', 'post_text', 'payment mention without the sandbox line in the post');
+      });
+    }
+    if (it.sponsor) {
+      if (it.kind === 'repo' && !desc.includes(it.sponsor.ambassador_line)) add('sponsor_disclosure_missing', 'error', 'description', 'sponsor rule needs the ambassador line');
+      it.member_texts.forEach(t => {
+        if (!t.toLowerCase().includes(it.sponsor.disclosure.toLowerCase())) add('sponsor_disclosure_missing', 'error', 'post_text', 'sponsored post lacks the disclosure line');
+      });
+    }
+    if (it.credit) {
+      if (!title.includes(it.credit.title_phrase)) add('credit_missing', 'error', 'title', 'upstream credit not in title');
+      if (!desc.includes(it.credit.sentence)) add('credit_missing', 'error', 'description', 'upstream credit not in description');
+    }
+    if (it.flags.includes('NEEDS_TITLE') && title === it.auto_title) add('needs_title', 'error', 'title', 'post has no text to title it');
+    const allowed = new Set(it.allowed_numbers);
+    numbersIn(title + ' ' + desc).forEach(n => {
+      if (!allowed.has(n)) add('number_not_in_evidence', 'warning', 'description', 'number ' + n + ' is not in the evidence');
+    });
+    return out;
+  }
+  function hasErrors(it) { return lintOf(it).some(i => i.severity === 'error'); }
+
+  // ---- bundling --------------------------------------------------------------
+  function unbundle(id) {
+    const it = byId(id);
+    if (!it || !it.bundle_into) return;
+    const leader = byId(it.bundle_into);
+    if (leader) leader.bundled = leader.bundled.filter(x => x !== id);
+    it.bundle_into = null;
+  }
+  function bundleSelected() {
+    const picked = items.filter(it => selected.has(it.id) && isDraft(it) && it.kind === 'post' && it.bundled.length === 0);
+    if (picked.length < 2) { notice('Select at least two X posts to bundle.'); return; }
+    const total = picked.reduce((n, it) => n + it.links.length, 0);
+    if (total > MAX_LINKS) { notice('A bundle takes at most ' + MAX_LINKS + ' links. These posts have ' + total + '.'); return; }
+    const leader = picked[0];
+    picked.slice(1).forEach(it => { it.bundle_into = leader.id; });
+    leader.bundled = picked.slice(1).map(it => it.id);
+    selected.clear();
+    notice('Bundled ' + picked.length + ' posts into ' + leader.id + ' (' + total + ' links).');
+    commit();
+  }
+  // Removes one effective link. Returns false when the link must stay.
+  function removeLink(leader, position) {
+    const refs = effRefs(leader);
+    const ref = refs[position];
+    if (!ref || refs.length <= 1) return false;
+    if (ref.owner !== leader && ref.owner.links.length <= 1) return false;
+    ref.owner.links.splice(ref.index, 1);
+    return true;
+  }
+
+  // ---- views -------------------------------------------------------------------
+  function visibleItems() {
+    const q = view.q.trim().toLowerCase();
+    return items.filter(it => {
+      if (it.bundle_into) return false;
+      if (view.tab === 'held') { if (it.status !== 'held') return false; }
+      else {
+        if (it.status !== 'draft') return false;
+        if (view.tab === 'projects' && it.kind !== 'repo') return false;
+        if (view.tab === 'posts' && it.kind !== 'post') return false;
+      }
+      if (!q) return true;
+      const hay = [it.id, it.name, it.title, it.description, it.action, it.flags.join(' '),
+        effRefs(it).map(r => r.link.url + ' ' + r.link.activity).join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+  function typeOptions(activity) {
+    return Object.keys(PORTAL).map(k => '<option value="' + k + '"' + (k === activity ? ' selected' : '') + '>' +
+      esc(TYPE_LABELS[k] || k) + ' (' + PORTAL[k] + ' pt)</option>').join('');
+  }
+  function segHTML(it) {
+    const id = esc(it.id);
+    return '<div class="seg" role="group" aria-label="Decision for ' + id + '">' +
+      [['approve', 'Approve'], ['drop', 'Drop'], ['pending', 'Undecided']].map(o => {
+        const on = it.decision === o[0];
+        return '<button type="button" data-act="decide" data-id="' + id + '" data-val="' + o[0] + '" aria-pressed="' + on + '"' +
+          (on ? ' class="on"' : '') + '>' + o[1] + '</button>';
+      }).join('') + '</div>';
+  }
+  function lintPills(it) {
+    const issues = lintOf(it);
+    if (!issues.length) return '<span class="pill ok">Lint clean</span>';
+    return issues.map(i => '<span class="pill ' + i.severity + '" title="' + esc(i.field + ': ' + i.detail) + '">' + esc(i.rule) + '</span>').join('');
+  }
+  function cardHTML(it) {
+    const id = esc(it.id);
+    const held = it.status === 'held';
+    const refs = effRefs(it);
+    const cls = 'card' + (it.decision === 'drop' ? ' is-dropped' : '') + (it.decision === 'approve' ? ' is-approved' : '');
+    const h = [];
+    h.push('<article class="' + cls + '" data-id="' + id + '">');
+    h.push('<header class="card-head">');
+    if (!held && it.kind === 'post') {
+      h.push('<label class="pick"><input type="checkbox" data-act="pick" data-id="' + id + '"' + (selected.has(it.id) ? ' checked' : '') + '> Select</label>');
+    }
+    h.push('<span class="id">' + id + '</span>');
+    h.push('<h3 class="card-title">' + esc(it.kind === 'repo' ? it.name : 'X post') + '</h3>');
+    h.push('<span class="head-pills">');
+    h.push('<span class="pill ' + (it.tier === 1 ? 't1' : 't2') + '" title="' + esc(it.tier_reasons.join(', ')) + '">Tier ' + it.tier + '</span>');
+    h.push('<span class="pill">' + esc(it.action) + '</span>');
+    h.push('<span class="pill">' + (it.kind === 'repo' ? 'Project' : 'X post') + '</span>');
+    if (it.moved) h.push('<span class="pill">Moved from Held</span>');
+    it.flags.forEach(f => h.push('<span class="pill">' + esc(FLAG_LABELS[f] || f) + '</span>'));
+    h.push('</span>');
+    if (!held) h.push('<span class="spacer"></span>' + segHTML(it));
+    h.push('</header>');
+    if (held) {
+      h.push('<p class="callout">' + esc(it.hold_reason || 'Held in your profile.') + '</p>');
+      h.push('<p class="held-title">' + esc(it.title) + '</p>');
+      h.push('<ul class="held-links">' + refs.map(r => '<li>' + esc(r.link.activity) + ': ' + esc(r.link.url) + '</li>').join('') + '</ul>');
+      h.push('<div class="actions"><button type="button" class="btn" data-act="move" data-id="' + id + '">Move to Drafts</button></div>');
+    } else {
+      h.push('<div class="field"><div class="field-head"><label for="t-' + id + '">Title</label>' +
+        '<span class="count' + (it.title.length > RULES.title_limit ? ' over' : '') + '" data-count="title">' + it.title.length + ' / ' + RULES.title_limit + '</span></div>' +
+        '<input id="t-' + id + '" data-field="title" data-id="' + id + '" value="' + esc(it.title) + '"></div>');
+      h.push('<div class="field"><div class="field-head"><label for="d-' + id + '">Description</label>' +
+        '<span class="count' + (it.description.length > RULES.description_limit ? ' over' : '') + '" data-count="description">' + it.description.length + ' / ' + RULES.description_limit + '</span></div>' +
+        '<textarea id="d-' + id + '" data-field="description" data-id="' + id + '" rows="' + (it.kind === 'repo' ? 6 : 3) + '">' + esc(it.description) + '</textarea></div>');
+      h.push('<div class="links"><div class="links-head"><span>Portal links, one row per link</span><span data-points>' + esc(pointsText(it)) + '</span></div>');
+      refs.forEach((r, i) => {
+        const from = r.owner !== it ? ' (' + r.owner.id + ')' : '';
+        const locked = refs.length <= 1 || (r.owner !== it && r.owner.links.length <= 1);
+        h.push('<div class="link-row"><span class="role' + (i === 0 ? ' main' : '') + '">' + (i === 0 ? 'Main' : 'Extra') + esc(from) + '</span>' +
+          '<span class="select-wrap"><select data-act="type" data-id="' + id + '" data-ref="' + i + '" aria-label="Portal type for link ' + (i + 1) + '">' + typeOptions(r.link.activity) + '</select></span>' +
+          '<span class="pts">' + linkPoints(r.link.activity, i) + ' pt</span>' +
+          '<input class="url" data-field="url" data-id="' + id + '" data-ref="' + i + '" value="' + esc(r.link.url) + '" aria-label="Link URL ' + (i + 1) + '">' +
+          '<button type="button" class="btn" data-act="rm-link" data-id="' + id + '" data-ref="' + i + '"' + (locked ? ' disabled' : '') + '>Remove</button></div>');
+      });
+      h.push('<div class="actions"><button type="button" class="btn" data-act="add-link" data-id="' + id + '"' +
+        (refs.length >= MAX_LINKS ? ' disabled' : '') + '>Add link</button></div></div>');
+      if (it.bundled.length) {
+        h.push('<div class="bundle"><span class="label">Bundled here:</span>' + it.bundled.map(b =>
+          '<span class="pill">' + esc(b) + '</span><button type="button" class="btn" data-act="unbundle" data-id="' + esc(b) + '">Unbundle ' + esc(b) + '</button>').join('') + '</div>');
+      }
+      h.push('<div class="lint">' + lintPills(it) + '</div>');
+      if (it.moved) h.push('<div class="actions"><button type="button" class="btn" data-act="return" data-id="' + id + '">Return to Held</button></div>');
+    }
+    const lines = it.evidence_lines;
+    h.push('<details class="evidence" data-key="' + id + '"' + (openSet.has(it.id) ? ' open' : '') + '><summary>Evidence (' + lines.length + ' lines)</summary>');
+    h.push(lines.length ? '<ul>' + lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '<p>No evidence lines.</p>');
+    it.member_texts.forEach(t => h.push('<blockquote>' + esc(t) + '</blockquote>'));
+    if (it.matched_portal_ids.length) h.push('<p>Portal ids: ' + esc(it.matched_portal_ids.join(', ')) + '</p>');
+    h.push('</details></article>');
+    return h.join('');
+  }
+  function skippedHTML(s) {
+    const key = 'skip-' + s.id;
+    const reasons = s.reasons.map(r => '<li>' + esc(r.member) + ': ' + esc(String(r.activity).replace(/_/g, ' ')) + ', ' +
+      esc(String(r.reason).replace(/_/g, ' ')) + (r.matched_portal_ids && r.matched_portal_ids.length ? ' (portal ' + esc(r.matched_portal_ids.join(', ')) + ')' : '') + '</li>').join('');
+    const evidence = (s.evidence_lines || []).map(l => '<li>' + esc(l) + '</li>').join('');
+    return '<article class="card"><header class="card-head"><span class="id">' + esc(s.id) + '</span>' +
+      '<h3 class="card-title">' + esc(s.name) + '</h3><span class="head-pills">' +
+      '<span class="pill">' + (s.kind === 'repo' ? 'Project' : 'X post') + '</span>' +
+      '<span class="pill ' + (s.tier === 1 ? 't1' : 't2') + '">Tier ' + esc(s.tier) + '</span>' +
+      '<span class="pill">Portal ids: ' + esc((s.portal_ids || []).join(', ') || 'none') + '</span></span></header>' +
+      '<ul class="reasons">' + reasons + '</ul>' +
+      '<details class="evidence" data-key="' + esc(key) + '"' + (openSet.has(key) ? ' open' : '') + '><summary>Evidence</summary><ul>' + evidence + '</ul></details></article>';
+  }
+
+  // ---- render ------------------------------------------------------------------
+  function renderTabs() {
+    const drafts = draftsVisible();
+    const counts = {
+      all: drafts.length, projects: drafts.filter(it => it.kind === 'repo').length,
+      posts: drafts.filter(it => it.kind === 'post').length,
+      held: items.filter(it => it.status === 'held').length, skipped: DATA.skipped.length
+    };
+    el.tabs.innerHTML = TABS.map(t => '<button type="button" class="tab" data-tab="' + t[0] + '" aria-pressed="' + (view.tab === t[0]) + '">' +
+      t[1] + ' <span class="tab-count">' + counts[t[0]] + '</span></button>').join('');
+  }
+  function renderList() {
+    if (view.tab === 'skipped') {
+      el.list.innerHTML = DATA.skipped.map(skippedHTML).join('') || '<p class="empty">Nothing was skipped.</p>';
+    } else {
+      el.list.innerHTML = visibleItems().map(cardHTML).join('') || '<p class="empty">Nothing in this view.</p>';
+    }
+  }
+  function renderStats() {
+    const approved = approvedItems();
+    const drafts = draftsVisible();
+    const links = approved.reduce((n, it) => n + effRefs(it).length, 0);
+    const points = approved.reduce((n, it) => n + pointsOf(it), 0);
+    const tier2 = drafts.filter(it => it.tier === 2 && it.decision === 'pending').length;
+    const withErrors = drafts.filter(it => it.decision !== 'drop' && hasErrors(it)).length;
+    const cells = [
+      ['Approved', approved.length, approved.length > 0 ? ' is-ok' : ''],
+      ['Links', links, ''],
+      ['Est. points', points, ''],
+      ['Tier 2 to decide', tier2, ''],
+      ['Lint errors', withErrors, withErrors > 0 ? ' is-err' : '']
+    ];
+    el.stats.innerHTML = cells.map(c => '<div class="stat' + c[2] + '"><span class="stat-label">' + c[0] +
+      '</span><span class="stat-value">' + c[1] + '</span></div>').join('');
+  }
+
+  function blockers() {
+    const approved = approvedItems();
+    const out = [];
+    if (!approved.length) out.push('Approve at least one draft to continue.');
+    approved.forEach(it => { if (hasErrors(it)) out.push(it.id + ' has lint errors. Fix them or drop it.'); });
+    return out;
+  }
+  function goCommand() {
+    return 'Go: run stage 7 for ' + DATA.month + ' with the approved file at ' + DATA.approved_path + ' (submit_mode ' + mode + ').';
+  }
+  function renderGo() {
+    const approved = approvedItems();
+    const links = approved.reduce((n, it) => n + effRefs(it).length, 0);
+    const points = approved.reduce((n, it) => n + pointsOf(it), 0);
+    el.goSummary.textContent = approved.length + ' approved \u00B7 ' + links + (links === 1 ? ' link' : ' links') + ' \u00B7 ' + points + ' est. points';
+    const blocks = blockers();
+    const submitNow = mode === 'submit_now';
+    const modeNote = submitNow
+      ? 'Submit now sends each approved entry in order, in one tab. The first error stops the run.'
+      : 'Dry-run stops at the Review step. Nothing is submitted.';
+    el.goHint.textContent = handoffMsg || blocks.join(' ') || modeNote;
+    el.goHint.classList.toggle('bad', !handoffMsg && blocks.length > 0);
+    const ready = blocks.length === 0 && !handedOff && !sending;
+    el.btnPrimary.textContent = serverUp
+      ? (submitNow ? 'Submit Approved Now' : 'Run Dry-Run (Prefill Only)')
+      : (submitNow ? 'Submit Now (Save & Copy Go)' : 'Dry-Run (Save & Copy Go)');
+    el.btnPrimary.disabled = !ready;
+    el.btnDownload.textContent = serverUp ? 'Download JSON' : 'Download JSON only';
+    el.btnDownload.disabled = !ready;
+  }
+
+  function updateBundleBar() {
+    el.bundleBar.hidden = selected.size < 1;
+    el.bundleBtn.disabled = selected.size < 2;
+    el.bundleBtn.textContent = 'Bundle ' + selected.size + ' selected';
+  }
+  function renderAll() {
+    renderTabs();
+    renderList();
+    renderStats();
+    renderGo();
+    updateBundleBar();
+  }
+  function refreshCard(it) {
+    const card = el.list.querySelector('article[data-id="' + it.id + '"]');
+    if (card) {
+      const t = card.querySelector('[data-count="title"]');
+      if (t) { t.textContent = it.title.length + '/' + RULES.title_limit; t.classList.toggle('over', it.title.length > RULES.title_limit); }
+      const d = card.querySelector('[data-count="description"]');
+      if (d) { d.textContent = it.description.length + '/' + RULES.description_limit; d.classList.toggle('over', it.description.length > RULES.description_limit); }
+      const lint = card.querySelector('.lint');
+      if (lint) lint.innerHTML = lintPills(it);
+      const pts = card.querySelector('[data-points]');
+      if (pts) pts.textContent = pointsText(it);
+    }
+    renderStats();
+    renderGo();
+  }
+
+  // ---- persistence -------------------------------------------------------------
+  function saveState() {
+    const snapshot = {
+      saved_at: new Date().toISOString(), mode: mode,
+      items: items.map(it => ({ id: it.id, status: it.status, moved: it.moved, decision: it.decision, title: it.title,
+        description: it.description, links: it.links, bundle_into: it.bundle_into, bundled: it.bundled }))
+    };
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(snapshot)); } catch (e) { /* storage blocked: edits last for this page only */ }
+  }
+  function loadState() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { saved = null; }
+    if (!saved || !Array.isArray(saved.items)) return;
+    const seen = new Map(saved.items.map(s => [s.id, s]));
+    items.forEach(it => {
+      const s = seen.get(it.id);
+      if (!s) return;
+      ['status', 'moved', 'decision', 'title', 'description', 'links', 'bundle_into', 'bundled'].forEach(k => {
+        if (s[k] !== undefined) it[k] = s[k];
+      });
+    });
+    if (saved.mode === 'dry_run' || saved.mode === 'submit_now') mode = saved.mode;
+    items.forEach(it => {
+      it.bundled = (Array.isArray(it.bundled) ? it.bundled : []).filter(id => byId(id) && byId(id).bundle_into === it.id);
+    });
+    items.forEach(it => {
+      const leader = it.bundle_into && byId(it.bundle_into);
+      if (it.bundle_into && !(leader && leader.bundled.includes(it.id))) it.bundle_into = null;
+    });
+  }
+  function commit() { saveState(); renderAll(); }
+
+  // ---- approval payload and hand-off ----------------------------------------------
+  function buildPayload() {
+    return {
+      schema: 'guild-sub.approved.v1',
+      month: DATA.month,
+      submit_mode: mode,
+      items: approvedItems().map(it => {
+        const refs = effRefs(it);
+        const description = it.description.trim();
+        return {
+          id: it.id,
+          title: it.title.trim(),
+          description: description || null,
+          links: refs.map((r, i) => ({ url: r.link.url.trim(), activity: r.link.activity, role: i === 0 ? 'main' : 'extra', points: linkPoints(r.link.activity, i) })),
+          points_total: pointsOf(it),
+          bundled_from: it.bundled.slice()
+        };
+      })
+    };
+  }
+  function saveFile() {
+    const blob = new Blob([JSON.stringify(buildPayload(), null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'approved-' + DATA.month + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function downloadApproved() {
+    saveFile();
+    notice('Saved approved-' + DATA.month + '.json to your downloads. Move it to ' + DATA.approved_path + ' before stage 7.');
+  }
+  function saveAndCopy() {
+    saveFile();
+    copyText(goCommand(), ok => notice(ok
+      ? 'Saved approved-' + DATA.month + '.json and copied the Go command. Move the file to ' + DATA.approved_path + ', then paste the command into Droid.'
+      : 'Saved approved-' + DATA.month + '.json. Could not copy, so copy this command by hand: ' + goCommand()));
+  }
+  function copyFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => done(true), () => done(copyFallback(text)));
+    } else {
+      done(copyFallback(text));
+    }
+  }
+  function describeError(body) {
+    if (body && body.error === 'private_text') {
+      return 'The list has private-looking text (' + (body.labels || []).join(', ') + ')' +
+        (body.denylist_hits ? ' or ' + body.denylist_hits + ' denylisted match(es)' : '') + '. Edit those drafts, then try again.';
+    }
+    if (body && body.error === 'already_approved') return 'This review was already approved. Return to Droid.';
+    if (body && Array.isArray(body.errors)) return 'Fix these before handing off: ' + body.errors.slice(0, 4).join('; ');
+    return 'The review server did not accept the approval. Use Download JSON instead.';
+  }
+  function handoff() {
+    if (!SERVER || !serverUp || sending || handedOff) return;
+    sending = true;
+    handoffMsg = 'Sending the approval to the review server...';
+    renderGo();
+    fetch((SERVER.apiBase || '') + '/api/approve', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'X-GuildSub-Token': SERVER.token },
+      body: JSON.stringify(buildPayload())
+    }).then(res => res.json().catch(() => ({})).then(body => ({ ok: res.ok, body: body })))
+      .then(r => {
+        if (r.ok && r.body.ok) {
+          handedOff = true;
+          handoffMsg = 'Saved ' + r.body.count + ' approved draft(s), submit_mode ' + r.body.submit_mode + '. Return to Droid for stage 7. The review server has stopped.';
+        } else {
+          handoffMsg = describeError(r.body);
+        }
+      })
+      .catch(() => {
+        handoffMsg = 'Could not reach the review server. Keep its terminal open, or use Download JSON.';
+      })
+      .finally(() => { sending = false; renderGo(); });
+  }
+
+  function checkServer() {
+    if (!SERVER || location.protocol !== 'http:' || LOCAL_HOSTS.indexOf(location.hostname) < 0) return;
+    fetch((SERVER.apiBase || '') + '/api/health', { cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(body => { if (body && body.ok && body.month === DATA.month) { serverUp = true; renderGo(); } })
+      .catch(() => {});
+  }
+
+  // ---- bulk actions ----------------------------------------------------------------
+  function approveBulk(pred, strict) {
+    let done = 0;
+    let left = 0;
+    draftsVisible().forEach(it => {
+      if (it.decision !== 'pending' || !pred(it)) return;
+      const issues = lintOf(it);
+      if (strict ? issues.length > 0 : issues.some(i => i.severity === 'error')) { left += 1; return; }
+      it.decision = 'approve';
+      done += 1;
+    });
+    return 'Approved ' + done + ' draft(s). ' + left + ' left undecided because of lint issues.';
+  }
+  function setMode(value) {
+    mode = value;
+    document.querySelectorAll('.seg-mode button[data-mode]').forEach(b => {
+      const on = b.dataset.mode === value;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    el.themeBtn.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+
+  // ---- wiring ------------------------------------------------------------------------
+  el.themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+    applyTheme(next);
+  });
+  el.tabs.addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    view.tab = b.dataset.tab;
+    renderAll();
+  });
+  el.search.addEventListener('input', () => { view.q = el.search.value; renderList(); });
+  $('#bulkTier1').addEventListener('click', () => {
+    const msg = approveBulk(it => it.tier === 1, false);
+    commit();
+    notice(msg);
+  });
+  $('#bulkClean').addEventListener('click', () => {
+    const msg = approveBulk(() => true, true);
+    commit();
+    notice(msg);
+  });
+  $('#bulkDrop').addEventListener('click', () => {
+    if (!window.confirm('Mark every draft as dropped? You can change each decision afterwards.')) return;
+    let n = 0;
+    draftsVisible().forEach(it => { if (it.decision !== 'drop') { it.decision = 'drop'; n += 1; } });
+    commit();
+    notice('Dropped ' + n + ' draft(s).');
+  });
+  $('#bulkReset').addEventListener('click', () => {
+    if (!window.confirm('Reset every edit in this browser to the values from the review data?')) return;
+    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+    items = freshItems();
+    reindex();
+    mode = 'dry_run';
+    selected.clear();
+    setMode(mode);
+    commit();
+    notice('Edits reset.');
+  });
+  el.bundleBtn.addEventListener('click', bundleSelected);
+  el.clearSel.addEventListener('click', () => { selected.clear(); renderList(); updateBundleBar(); });
+  document.querySelectorAll('.seg-mode button[data-mode]').forEach(b => {
+    b.addEventListener('click', () => { setMode(b.dataset.mode); saveState(); renderGo(); });
+  });
+  el.btnDownload.addEventListener('click', downloadApproved);
+  el.btnPrimary.addEventListener('click', () => { if (serverUp) handoff(); else saveAndCopy(); });
+
+  el.list.addEventListener('click', e => {
+    const target = e.target.closest('[data-act]');
+    if (!target || target.tagName === 'INPUT' || target.tagName === 'SELECT') return;
+    const act = target.dataset.act;
+    if (act === 'unbundle') { unbundle(target.dataset.id); commit(); return; }
+    const it = byId(target.dataset.id);
+    if (!it) return;
+    if (act === 'decide') it.decision = target.dataset.val;
+    else if (act === 'move') { it.status = 'draft'; it.moved = true; it.decision = 'pending'; }
+    else if (act === 'return') { it.status = 'held'; it.moved = false; it.decision = 'held'; }
+    else if (act === 'rm-link') { if (!removeLink(it, Number(target.dataset.ref))) return; }
+    else if (act === 'add-link') {
+      const refs = effRefs(it);
+      if (refs.length >= MAX_LINKS) return;
+      it.links.push({ url: '', activity: refs.length ? refs[0].link.activity : 'project_public' });
+    } else { return; }
+    commit();
+  });
+  el.list.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.act === 'pick') {
+      if (t.checked) selected.add(t.dataset.id); else selected.delete(t.dataset.id);
+      updateBundleBar();
+      return;
+    }
+    if (t.dataset.act === 'type') {
+      const it = byId(t.dataset.id);
+      const ref = it && effRefs(it)[Number(t.dataset.ref)];
+      if (ref) { ref.link.activity = t.value; commit(); }
+    }
+  });
+  el.list.addEventListener('input', e => {
+    const t = e.target;
+    const field = t.dataset.field;
+    const it = field && byId(t.dataset.id);
+    if (!it) return;
+    if (field === 'title') it.title = t.value;
+    else if (field === 'description') it.description = t.value;
+    else if (field === 'url') { const ref = effRefs(it)[Number(t.dataset.ref)]; if (ref) ref.link.url = t.value; }
+    saveState();
+    refreshCard(it);
+  });
+  el.list.addEventListener('toggle', e => {
+    const d = e.target;
+    if (!d.matches || !d.matches('details[data-key]')) return;
+    if (d.open) openSet.add(d.dataset.key); else openSet.delete(d.dataset.key);
+  }, true);
+
+  // ---- start -------------------------------------------------------------------------
+  function init() {
+    const s = DATA.summary;
+    el.subtitle.textContent = 'Window ' + DATA.window.start + ' to ' + DATA.window.end + '. ' + s.drafts + ' drafts, ' +
+      s.held + ' held, ' + s.skipped_already_on_portal + ' skipped. Nothing here is submitted.';
+    items = freshItems();
+    reindex();
+    loadState();
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    setMode(mode);
+    renderAll();
+    checkServer();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
